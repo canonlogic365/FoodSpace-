@@ -2,6 +2,7 @@
 
 A personal kitchen app that runs in the browser. Built for phones: open the link in Safari, then Share → Add to Home Screen.
 
+- **Discover:** search free recipes from TheMealDB by dish, ingredient or category, with photos; cook them now or save to the Vault.
 - **Recipe Vault:** your recipes, with versions. Old versions are never overwritten; compare any two.
 - **Cook Mode:** one step at a time, servings scaling, multiple timers, thermometer checks that must be confirmed, screen stays on.
 - **Cook Log:** rate each cook, note what worked and what to change, add a photo.
@@ -12,4 +13,4 @@ All data stays in the browser on each device. Use Settings → Export backup to 
 Safe internal temperatures follow USDA minimums. This is a cooking tool, not medical or dietary advice.
 
 ## Credits
-Stock photos are provided by [Pexels](https://www.pexels.com) and credited to each photographer in the app.
+Recipe search data and photos: [TheMealDB](https://www.themealdb.com). Stock photos are provided by [Pexels](https://www.pexels.com) and credited to each photographer in the app.
