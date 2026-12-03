@@ -1,0 +1,50 @@
+import asyncio, sys
+from playwright.async_api import async_playwright
+from PIL import Image
+Image.new('RGB',(800,600),(180,110,50)).save('/tmp/food.jpg')
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch()
+    pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2)
+    errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m: m.type=='error' and errs.append(m.text))
+    await pg.goto('http://localhost:8765/index.html'); await pg.wait_for_timeout(800)
+    await pg.screenshot(path='/tmp/s1_home.png',full_page=True)
+    await pg.click('nav button:has-text("Vault")'); await pg.wait_for_timeout(300)
+    await pg.screenshot(path='/tmp/s2_vault.png')
+    await pg.click('.tile:has-text("Salisbury")'); await pg.wait_for_timeout(300)
+    await pg.click('.stepper button[aria-label="More servings"]'); await pg.wait_for_timeout(200)
+    await pg.screenshot(path='/tmp/s3_recipe.png',full_page=True)
+    await pg.click('button:has-text("Compare")'); await pg.wait_for_timeout(300)
+    await pg.screenshot(path='/tmp/s4_compare.png',full_page=True)
+    # cook fried chicken
+    await pg.click('nav button:has-text("Cook")'); await pg.wait_for_timeout(300)
+    await pg.click('.rcard:has-text("Fried Chicken")'); await pg.wait_for_timeout(300)
+    await pg.click('button:has-text("Start 1 hr")'); 
+    await pg.set_input_files('input[capture]','/tmp/food.jpg'); await pg.wait_for_timeout(600)
+    await pg.screenshot(path='/tmp/s5_cook.png')
+    for i in range(6): await pg.click('button:has-text("Next")'); await pg.wait_for_timeout(120)
+    dis=await pg.is_disabled('button:has-text("Next")'); print('next disabled at temp gate:',dis)
+    await pg.screenshot(path='/tmp/s6_gate.png')
+    await pg.click('button:has-text("Hit 165")'); await pg.click('button:has-text("Next")'); await pg.wait_for_timeout(150)
+    await pg.click('button:has-text("Finish")'); await pg.wait_for_timeout(200)
+    await pg.fill('#l_w','Crust stayed on'); await pg.fill('#l_c','Less salt in stage 3')
+    await pg.screenshot(path='/tmp/s7_log.png')
+    await pg.click('button:has-text("Save to cook log")'); await pg.wait_for_timeout(500)
+    await pg.screenshot(path='/tmp/s8_after.png',full_page=True)
+    # new version
+    await pg.click('button:has-text("New version")'); await pg.wait_for_timeout(200)
+    await pg.fill('#e_label','Less salt stage 3'); await pg.click('button:has-text("Save as V2")'); await pg.wait_for_timeout(300)
+    print('versions:', await pg.evaluate("R('fried-chicken').versions.length"), 'cur', await pg.evaluate("R('fried-chicken').cur"))
+    # scaling check
+    print(await pg.evaluate("scaleLine('4 cups water + 2 tbsp Knorr',1.5)"))
+    print(await pg.evaluate("scaleLine('2.5-3 lb chicken pieces',2)"))
+    print(await pg.evaluate("scaleLine('1 lb 80/20 ground beef',0.5)"))
+    await pg.click('nav button:has-text("Home")'); await pg.wait_for_timeout(300)
+    await pg.click('.iconbtn[aria-label="Settings"]'); await pg.wait_for_timeout(200)
+    await pg.screenshot(path='/tmp/s9_settings.png')
+    await pg.reload(); await pg.wait_for_timeout(600)
+    print('logs after reload:', await pg.evaluate("S.logs.length"))
+    await pg.screenshot(path='/tmp/s10_home2.png',full_page=True)
+    print('ERRORS:',errs)
+    await b.close()
+asyncio.run(main())

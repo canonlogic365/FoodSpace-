@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14110e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Food Space"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Food Space</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet"><style>
+/* VOICE  calm chef at your shoulder, short and practical
+   IDEA   a chef's notebook on a charcoal pass, lit by warm amber
+   COLOUR charcoal ground, amber accent, copper secondary, cream ink (dark only)
+   TYPE   Fraunces for titles, system sans for everything you read while cooking
+   LAYOUT one thumb-reach column, fixed bottom nav */
+:root{color-scheme:dark;--bg:#14110e;--panel:#1e1a16;--panel2:#28221c;--line:#3a3128;--muted:#b3a593;--ink:#f4ecdf;--amber:#f2a541;--copper:#c8743c;--dark:#2a1805;--ok:#9fd28a;--bad:#ff9d8a;--r:18px;--serif:"Fraunces",Georgia,serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;padding-bottom:calc(110px + env(safe-area-inset-bottom));overflow-x:clip}
+body.cooking{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+body.hastimers{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+body.cooking.hastimers{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;background:var(--panel2);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:10px 14px;font-weight:650}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.primary{background:var(--amber);color:var(--dark);border-color:var(--amber)}
+.ghost{background:transparent}
+.danger{color:var(--bad)}
+.full{width:100%}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#17130f;padding:12px;min-height:48px;font-size:16px}
+textarea{resize:vertical;line-height:1.5}
+label{display:block;color:var(--muted);font-size:13px;font-weight:650}
+label>input,label>select,label>textarea{margin-top:6px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.3px}
+h1{font-size:clamp(30px,8.5vw,42px);line-height:1.05;text-wrap:balance}
+h2{font-size:23px;line-height:1.15}
+h3{font-size:17px}
+small,.muted{color:var(--muted)}
+small{font-size:13px}
+.eyebrow{color:var(--amber);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.wrap{max-width:720px;margin:auto;padding:0 14px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 0 12px;gap:10px}
+.brand{display:flex;gap:10px;align-items:center}
+.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--amber),var(--copper));display:grid;place-items:center;font-size:21px;box-shadow:0 4px 14px #f2a54133}
+.brand b{display:block;font-family:var(--serif);font-size:18px;letter-spacing:.2px}
+.brand small{font-size:12px}
+.iconbtn{min-height:44px;min-width:44px;padding:0;border-radius:50%;display:grid;place-items:center}
+.stack{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.row{display:flex;align-items:center;gap:8px}
+.wr{flex-wrap:wrap}
+.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:3px 9px;border-radius:20px;background:#2f271f;color:#e6cfae;font-size:12px;font-weight:750;white-space:nowrap}
+.tag.confirmed{background:#24331f;color:var(--ok)}
+.tag.draft{background:#3a2a16;color:var(--amber)}
+.hint{padding:11px 13px;background:#2a2219;border-left:3px solid var(--amber);border-radius:10px;color:#ead8bd;font-size:14px}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.listrow{padding:12px 0;border-bottom:1px solid var(--line)}
+.listrow:last-child{border-bottom:0}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.seg button{min-height:38px;padding:6px 14px;border-radius:20px;white-space:nowrap;font-size:14px}
+.seg button.on{background:var(--amber);color:var(--dark);border-color:var(--amber)}
+/* covers */
+.cover{position:relative;border-radius:var(--r);overflow:hidden;background:#221b14;isolation:isolate}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 70% 25%,hsl(var(--h) 85% 55% / .55),transparent 55%),radial-gradient(circle at 15% 90%,hsl(calc(var(--h) - 12) 70% 35% / .7),transparent 60%),linear-gradient(150deg,#2b2117,#15110d)}
+.cover .ph span{font-size:var(--es,64px);filter:drop-shadow(0 10px 18px #000a);transform:rotate(-8deg)}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#0d0a08e6)}
+.cover .cap{position:absolute;left:0;right:0;bottom:0;padding:16px;z-index:2}
+.hero{aspect-ratio:4/3.6}
+.hero .ph,.dhero .ph{padding-bottom:34%}
+.hero h1{font-size:clamp(28px,8vw,40px)}
+.thumb{width:84px;height:84px;flex:none;border-radius:14px;--es:38px}
+.rcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:var(--r);background:var(--panel)}
+.rcard .meta{flex:1;display:grid;gap:4px}
+.rcard h3{font-family:var(--serif);font-size:18px;line-height:1.15}
+.tile{aspect-ratio:1/1.12;border:0;padding:0;text-align:left;--es:54px}
+.tile .cap{padding:12px}
+.tile h3{font-family:var(--serif);font-size:17px;line-height:1.15}
+/* recipe detail */
+.dhero{aspect-ratio:4/3;margin:0 -14px;border-radius:0 0 26px 26px;--es:96px}
+.ing{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:baseline}
+.ing:last-child{border-bottom:0}
+.ing b{color:var(--amber);font-variant-numeric:tabular-nums;white-space:nowrap}
+.grp{margin-top:14px;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--copper)}
+.grp:first-child{margin-top:0}
+.step{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.num{width:28px;height:28px;border-radius:50%;background:#2f271f;color:var(--amber);display:grid;place-items:center;font-weight:800;font-size:14px}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{min-height:40px;width:40px;padding:0;border-radius:50%;font-size:20px}
+.stepper b{min-width:34px;text-align:center;font-size:18px}
+.vchip{min-height:36px;padding:4px 12px;border-radius:20px;font-size:13px}
+.vchip.on{border-color:var(--amber);color:var(--amber)}
+.diff .add{color:var(--ok)}.diff .del{color:var(--bad);text-decoration:line-through}
+/* cook mode */
+.cookbar{position:sticky;top:0;z-index:5;background:#14110ef2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:calc(10px + env(safe-area-inset-top)) 0 10px;border-bottom:1px solid var(--line)}
+.prog{height:5px;border-radius:9px;background:#30281f;overflow:hidden;margin-top:8px}
+.prog span{display:block;height:100%;background:linear-gradient(90deg,var(--copper),var(--amber));transition:width .3s}
+.bigstep{font-size:clamp(21px,5.6vw,27px);line-height:1.38;font-weight:550}
+.gate{border:2px solid var(--amber);background:#2a1f12}
+.therm{font-family:var(--serif);font-size:44px;color:var(--amber);line-height:1}
+.timers{position:fixed;left:0;right:0;bottom:calc(72px + env(safe-area-inset-bottom));z-index:9;pointer-events:none}
+body.cooking .timers{bottom:calc(10px + env(safe-area-inset-bottom))}
+.timers .wrap{display:flex;gap:8px;overflow-x:auto;pointer-events:auto;padding-bottom:4px}
+.tmr{flex:none;display:flex;align-items:center;gap:10px;background:#2b2116f7;border:1px solid var(--copper);border-radius:16px;padding:8px 8px 8px 12px;box-shadow:0 8px 24px #0009}
+.tmr b{font-family:var(--serif);font-size:22px;font-variant-numeric:tabular-nums}
+.tmr small{display:block;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmr button{min-height:36px;padding:4px 10px;font-size:13px}
+.tmr.done{border-color:var(--ok);animation:pulse 1s infinite}
+@keyframes pulse{50%{background:#2f4227}}
+/* nav */
+.nav{position:fixed;bottom:0;left:0;right:0;background:#17130ff5;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:10;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body.cooking .nav{display:none}
+.navin{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;min-height:56px;padding:4px;border:0;background:transparent;color:var(--muted);border-radius:12px}
+.nav button.on{background:#2c2319;color:var(--amber)}
+.nav svg,.ic{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:20;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{width:100%;max-width:720px;max-height:92vh;overflow:auto;background:var(--panel);border-radius:24px 24px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;background:var(--amber);color:var(--dark);padding:10px 16px;border-radius:12px;font-weight:750;box-shadow:0 8px 24px #0008}
+input[type=range]{padding:0;min-height:36px;accent-color:var(--amber);border:0;background:none}
+.rnum{font-family:var(--serif);font-size:34px;color:var(--amber)}
+.hidden{display:none!important}
+</style></head><body>
+<div id="app"></div>
+<div class="timers"><div class="wrap" id="timers"></div></div>
+<nav class="nav"><div class="navin" id="nav"></div></nav>
+<script src="seeds.js"></script>
+<script>
+'use strict';
+/* ============ storage ============ */
+const KEY='foodspace.v1';
+const idb={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{const r=indexedDB.open('foodspace',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+ async get(k){const d=await this.open();return new Promise(r=>{const q=d.transaction('photos').objectStore('photos').get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})},
+ async set(k,v){const d=await this.open();return new Promise((r,j)=>{const t=d.transaction('photos','readwrite');t.objectStore('photos').put(v,k);t.oncomplete=r;t.onerror=()=>j(t.error)})},
+ async del(k){const d=await this.open();return new Promise(r=>{const t=d.transaction('photos','readwrite');t.objectStore('photos').delete(k);t.oncomplete=r})},
+ async all(){const d=await this.open();return new Promise(r=>{const out={},c=d.transaction('photos').objectStore('photos').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out[cur.key]=cur.value;cur.continue()}else r(out)}})}};
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S||!S.recipes){S={recipes:JSON.parse(JSON.stringify(window.FS_SEEDS||[])).map(r=>({...r,cur:r.versions.length,photo:null,created:today()})),logs:[],seeded:1}}
+ save()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage is full — export a backup')}}
+const photoCache={};
+async function photo(k){if(!k)return null;if(k in photoCache)return photoCache[k];return photoCache[k]=await idb.get(k)}
+
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fdate(s){if(!s)return'';const d=new Date(s+'T12:00');return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)}
+const R=id=>S.recipes.find(r=>r.id===id);
+const V=(r,n)=>r.versions.find(v=>v.v===(n||r.cur))||r.versions[r.versions.length-1];
+const logsFor=id=>S.logs.filter(l=>l.recipeId===id).sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
+function lastRating(r){const l=logsFor(r.id)[0];return l?l.rating:r.rating}
+const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',vault:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',cook:'<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20M9 4c0 2 2 2 2 4M14 4c0 2 2 2 2 4"/>',log:'<path d="M8 3h8l1 3H7z"/><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 11h8M8 15h5"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>',back:'<path d="M15 5l-7 7 7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+const icon=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24">${IC[n]}</svg>`;
+
+/* ============ quantities & scaling ============ */
+const UF={'½':'1/2','¼':'1/4','¾':'3/4','⅓':'1/3','⅔':'2/3','⅛':'1/8'};
+function toNum(s){s=s.trim();let m;if(m=s.match(/^(\d+)\s+(\d+)\/(\d+)$/))return +m[1]+m[2]/m[3];if(m=s.match(/^(\d+)\/(\d+)$/))return m[1]/m[2];return parseFloat(s)}
+function fmtNum(n){if(n>=10)return String(Math.round(n*2)/2).replace('.5','½');const w=Math.floor(n+1e-9),f=n-w;const fr=[[0,''],[1/8,'⅛'],[1/4,'¼'],[1/3,'⅓'],[3/8,'⅜'],[1/2,'½'],[5/8,'⅝'],[2/3,'⅔'],[3/4,'¾'],[7/8,'⅞'],[1,'']];let best=fr[0],d=9;for(const x of fr){const dd=Math.abs(f-x[0]);if(dd<d){d=dd;best=x}}let W=w+(best[0]===1?1:0);if(d>0.06&&n<10)return String(Math.round(n*10)/10);return (W?W:'')+(best[1]||(W?'':'0'))}
+const NUM='(\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d*\\.?\\d+)';
+const UNIT='(?:cups?|tbsp|tsp|lbs?|oz|g|kg|ml|l)\\b';
+function scaleLine(line,f){let s=line.replace(/(\d)?([½¼¾⅓⅔⅛])/g,(m,d,u)=>(d?d+' ':'')+UF[u]);
+ if(f===1)return{q:null,text:line,lead:leadOf(s)};
+ const sc=x=>fmtNum(toNum(x)*f);
+ let lead='',rest=s;const m=s.match(new RegExp('^'+NUM+'(?:\\s*[-–]\\s*'+NUM+')?\\s*'));
+ if(m){lead=sc(m[1])+(m[2]?'–'+sc(m[2]):'');rest=s.slice(m[0].length)}
+ rest=rest.replace(new RegExp(NUM+'(?:\\s*[-–]\\s*'+NUM+')?(\\s*'+UNIT+')','g'),(all,a,b,u)=>sc(a)+(b?'–'+sc(b):'')+u);
+ return{lead,text:rest,scaled:true}}
+function leadOf(s){const m=s.match(new RegExp('^'+NUM+'(?:\\s*[-–]\\s*'+NUM+')?\\s*'));return m?m[0].trim().replace(/\s*-\s*/,'–'):''}
+function parseIngredients(txt){const groups=[];let g={name:'',items:[]};groups.push(g);
+ for(const raw of String(txt).split('\n')){const l=raw.trim();if(!l)continue;if(l.startsWith('##')){g={name:l.replace(/^#+\s*/,''),items:[]};groups.push(g);continue}g.items.push(l)}
+ return groups.filter(x=>x.items.length||x.name)}
+function ingHTML(txt,f){return parseIngredients(txt).map(g=>(g.name?`<div class="grp">${esc(g.name)}</div>`:'')+g.items.map(l=>{
+ if(f===1){const ld=leadOf(l.replace(/(\d)?([½¼¾⅓⅔⅛])/g,(m,d,u)=>(d?d+' ':'')+UF[u]));const lead=ld?fmtNum(toNum(ld.split('–')[0]))+(ld.includes('–')?'–'+fmtNum(toNum(ld.split('–')[1])):''):'';
+  const rest=ld?l.replace(/(\d)?([½¼¾⅓⅔⅛])/g,(m,d,u)=>(d?d+' ':'')+UF[u]).slice(ld.length).replace(/^\s+/,''):l;return `<div class="ing">${lead?`<b>${esc(lead)}</b>`:''}<span>${esc(rest)}</span></div>`}
+ const s=scaleLine(l,f);return `<div class="ing">${s.lead?`<b>${esc(s.lead)}</b>`:''}<span>${esc(s.text.trim())}</span></div>`}).join('')).join('')}
+function steps(txt){return String(txt).split('\n').map(s=>s.trim()).filter(Boolean)}
+function stepTimer(s){let m=s.match(/(\d+)\s*(?:[-–]\s*(\d+))?\s*(min|minutes|hr|hour|hours|sec)\b/i);if(!m)return null;const mul=/^h/i.test(m[3])?60:/^s/i.test(m[3])?1/60:1;return{min:+m[1]*mul,max:m[2]?+m[2]*mul:null,label:m[0]}}
+function stepTemp(s){const m=s.match(/(\d{3})\s*°F/);if(!m)return null;if(!/internal|pull at|check temp/i.test(s))return null;return +m[1]}
+
+/* ============ safety reference (USDA safe minimum internal temps) ============ */
+const SAFE=[['Poultry (whole, parts, ground)',165,''],['Ground beef, pork, lamb',160,''],['Steaks, chops, roasts (beef, pork, lamb)',145,'+ 3 min rest'],['Fish & shellfish',145,''],['Egg dishes',160,''],['Leftovers & casseroles',165,'reheat to']];
+
+/* ============ state & routing ============ */
+let view={tab:'home'};let vaultFilter='all';
+const cook={};// active cook session
+function go(v){view=v;render();window.scrollTo(0,0)}
+function navHTML(){const t=[['home','Home'],['vault','Vault'],['cook','Cook'],['log','Log']];return t.map(([k,n])=>`<button class="${view.tab===k?'on':''}" onclick="go({tab:'${k}'})" aria-label="${n}">${icon(k,'')}${n}</button>`).join('')}
+function hdr(sub){return `<header class="top"><div class="brand"><img class="mark" src="icon-192.png" alt=""><div><b>Food Space</b><small class="muted">${esc(sub||'Your kitchen, remembered')}</small></div></div><button class="iconbtn ghost" onclick="openSettings()" aria-label="Settings">${icon('gear')}</button></header>`}
+
+async function coverHTML(r,cls,inner,click,credit){const p=await photo(r.photo);const st=!p&&r.stock?r.stock:null;const big=/hero|dhero/.test(cls);
+ const src=p||(st?(big?st.large:st.small):null);
+ return `<div class="cover ${cls}" style="--h:${r.hue??28}" ${click?`role="button" tabindex="0" onclick="${click}"`:''}>${src?`<img src="${src}" alt="${esc(r.name)}" loading="lazy" onerror="this.remove()">`:''}${src?'':`<div class="ph"><span>${r.emoji||'🍽️'}</span></div>`}${inner?`<div class="shade"></div><div class="cap">${inner}${st&&credit?`<small style="display:block;margin-top:8px;opacity:.75">Photo: <a style="color:inherit" href="${esc(st.page)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(st.by)}</a> / <a style="color:inherit" href="https://www.pexels.com" target="_blank" rel="noopener" onclick="event.stopPropagation()">Pexels</a></small>`:''}</div>`:''}</div>`}
+function statusTag(r){return `<span class="tag ${r.status}">${r.status==='confirmed'?'Confirmed':'Draft'}</span>`}
+function ratingTag(r){const x=lastRating(r);return x!=null?`<span class="tag">★ ${x}/10</span>`:`<span class="tag">Not rated</span>`}
+
+async function render(){document.body.classList.toggle('cooking',view.tab==='cooking');$('#nav').innerHTML=navHTML();
+ const fn={home:Home,vault:Vault,recipe:Recipe,cook:CookPick,cooking:Cooking,log:Log,edit:Edit,compare:Compare}[view.tab]||Home;
+ $('#app').innerHTML=await fn();renderTimers();if(view.tab==='cooking')wake(true);else wake(false)}
+
+/* ============ HOME ============ */
+async function Home(){const rs=S.recipes;const h=new Date().getHours();const greet=h<11?'Good morning':h<16?'Good afternoon':'Good evening';
+ const withPhoto=rs.filter(r=>r.photo);const feat=(withPhoto.length?withPhoto:rs).slice().sort((a,b)=>(lastRating(b)||0)-(lastRating(a)||0))[0];
+ const drafts=rs.filter(r=>r.status==='draft'||lastRating(r)==null);
+ const logs=S.logs.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts).slice(0,3);
+ let out=hdr(greet)+'<main class="wrap stack">';
+ if(feat)out+=await coverHTML(feat,'hero',`<div class="eyebrow">Tonight's pick</div><h1>${esc(feat.name)}</h1><div class="row wr" style="margin-top:8px">${statusTag(feat)}${ratingTag(feat)}<span class="tag">${esc(feat.cook)} cook</span></div><div class="row" style="margin-top:12px"><button class="primary" onclick="event.stopPropagation();startCook('${feat.id}')">Start cooking</button><button onclick="event.stopPropagation();go({tab:'recipe',id:'${feat.id}'})">View recipe</button></div>`,`go({tab:'recipe',id:'${feat.id}'})`,true);
+ out+=`<section class="grid3"><div class="card"><div class="stat">${rs.length}</div><small>Recipes</small></div><div class="card"><div class="stat">${rs.filter(r=>r.status==='confirmed').length}</div><small>Confirmed</small></div><div class="card"><div class="stat">${S.logs.length}</div><small>Cooks logged</small></div></section>`;
+ if(drafts.length){out+=`<section class="card stack"><div><div class="eyebrow">Needs a first cook</div><small>Cook it, log it, and it gets a real rating.</small></div>`;for(const r of drafts.slice(0,3))out+=await rowCard(r);out+='</section>'}
+ out+=`<section class="card"><div class="row between"><div class="eyebrow">Recent cooks</div><button class="ghost" style="min-height:36px" onclick="go({tab:'log'})">All</button></div>${logs.length?logs.map(logRow).join(''):'<div class="empty">No cooks logged yet. Finish a recipe in Cook Mode to start your history.</div>'}</section>`;
+ out+=safeCard();
+ return out+'</main>'}
+function safeCard(){return `<details class="card"><summary><span class="eyebrow">Safe internal temps</span></summary><div style="margin-top:8px">${SAFE.map(([n,t,x])=>`<div class="listrow row between"><span>${n}</span><b style="color:var(--amber)">${x==='reheat to'?'':''}${t}°F <small class="muted">${x&&x!=='reheat to'?x:''}</small></b></div>`).join('')}<small>USDA safe minimum internal temperatures. Use a thermometer. Color and time alone don't prove doneness.</small></div></details>`}
+async function rowCard(r){return `<button class="rcard" onclick="go({tab:'recipe',id:'${r.id}'})">${await coverHTML(r,'thumb')}<div class="meta"><h3>${esc(r.name)}</h3><div class="row wr">${statusTag(r)}${ratingTag(r)}${r.versions.length>1?`<span class="tag">${r.versions.length} versions</span>`:''}</div></div></button>`}
+function logRow(l){const r=R(l.recipeId);return `<div class="listrow"><div class="row between"><b>${esc(r?r.name:'Deleted recipe')}</b><span class="tag">★ ${l.rating}</span></div><small>${fdate(l.date)} · V${l.version}${l.servings?` · ${l.servings} servings`:''}${l.tempOk?' · 🌡️ temp confirmed':''}</small>${l.worked?`<div style="margin-top:4px">✓ ${esc(l.worked)}</div>`:''}${l.change?`<div style="margin-top:2px;color:var(--amber)">→ ${esc(l.change)}</div>`:''}</div>`}
+
+/* ============ VAULT ============ */
+async function Vault(){const f=vaultFilter;let rs=S.recipes.slice();if(f==='confirmed')rs=rs.filter(r=>r.status==='confirmed');if(f==='draft')rs=rs.filter(r=>r.status==='draft');if(f==='photo')rs=rs.filter(r=>!r.photo);
+ rs.sort((a,b)=>(lastRating(b)??-1)-(lastRating(a)??-1)||a.name.localeCompare(b.name));
+ let out=hdr('Recipe Vault')+`<main class="wrap stack"><div class="row between"><h2>Your cookbook</h2><button class="primary" onclick="go({tab:'edit',id:null})">+ New</button></div><div class="seg">${[['all','All'],['confirmed','Confirmed'],['draft','Drafts'],['photo','Needs photo']].map(([k,n])=>`<button class="${f===k?'on':''}" onclick="vaultFilter='${k}';render()">${n}</button>`).join('')}</div>`;
+ if(!rs.length)out+='<div class="empty">Nothing here yet.</div>';
+ out+='<div class="grid2">';for(const r of rs)out+=await coverHTML(r,'tile',`<h3>${esc(r.name)}</h3><div class="row wr" style="margin-top:6px;gap:4px">${statusTag(r)}${lastRating(r)!=null?`<span class="tag">★ ${lastRating(r)}</span>`:''}</div>`,`go({tab:'recipe',id:'${r.id}'})`);
+ return out+'</div></main>'}
+
+/* ============ RECIPE ============ */
+async function Recipe(){const r=R(view.id);if(!r)return Vault();const vn=view.v||r.cur;const v=V(r,vn);const sv=view.sv||r.serves;const f=sv/r.serves;const logs=logsFor(r.id);
+ let out=`<main class="wrap stack" style="padding-top:0">`;
+ out+=await coverHTML(r,'dhero',`<div class="row between" style="position:absolute;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top));bottom:auto"></div><div class="eyebrow">${esc(r.category||'Recipe')}${r.meatless?' · Meatless':''}</div><h1>${esc(r.name)}</h1><div class="row wr" style="margin-top:8px">${statusTag(r)}${ratingTag(r)}<span class="tag">Prep ${esc(r.prep||'—')}</span><span class="tag">Cook ${esc(r.cook||'—')}</span></div>`,null,true);
+ out+=`<div class="row between wr" style="margin-top:-6px"><button class="ghost" onclick="go({tab:'vault'})">${icon('back')} Vault</button><div class="row"><button style="min-height:44px" onclick="openStock('${r.id}')">🔎 Find photo</button><label style="display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);cursor:pointer">${icon('cam')} ${r.photo?'Retake':'Snap'}<input type="file" accept="image/*" class="hidden" onchange="setPhoto('${r.id}',this.files[0])"></label></div></div>${r.photo&&r.stock?`<small>Your photo is the cover. <button class="ghost" style="min-height:30px;padding:2px 6px;font-size:13px" onclick="R('${r.id}').photo=null;save();render()">Use the Pexels photo instead</button></small>`:''}`;
+ // versions
+ out+=`<section class="card stack"><div class="row between"><div class="eyebrow">Versions</div>${r.versions.length>1?`<button class="ghost" style="min-height:36px" onclick="go({tab:'compare',id:'${r.id}',a:${r.versions.length-1},b:${r.versions.length}})">Compare</button>`:''}</div><div class="row wr">${r.versions.map(x=>`<button class="vchip ${x.v===vn?'on':''}" onclick="go({tab:'recipe',id:'${r.id}',v:${x.v},sv:${sv}})">V${x.v}${x.v===r.cur?' ★':''}</button>`).join('')}</div><div><b>${esc(v.label)}</b> <small>· ${fdate(v.date)}</small>${v.note?`<p class="muted" style="font-size:14px;margin-top:4px">${esc(v.note)}</p>`:''}</div>${v.v!==r.cur?`<button onclick="setCurrent('${r.id}',${v.v})">Make V${v.v} the main version</button>`:''}<small>★ = main version, the one Cook Mode uses. Old versions are never overwritten.</small></section>`;
+ // ingredients
+ out+=`<section class="card"><div class="row between" style="margin-bottom:8px"><div><div class="eyebrow">Ingredients</div><small>${esc(r.yieldLabel||'')}</small></div><div class="stepper"><button onclick="go({...view,sv:Math.max(1,${sv}-1)})" aria-label="Fewer servings">−</button><b>${sv}</b><button onclick="go({...view,sv:${sv}+1})" aria-label="More servings">+</button></div></div>${f!==1?`<div class="hint" style="margin-bottom:8px">Scaled ×${Math.round(f*100)/100} from ${r.serves} servings. Seasoning and cook times don't scale perfectly — taste as you go.</div>`:''}${ingHTML(v.ingredients,f)}</section>`;
+ const sp=v.stepPhotos||{};const spImg={};for(const k in sp)spImg[k]=await photo(sp[k]);
+ out+=`<section class="card"><div class="eyebrow" style="margin-bottom:6px">Method</div>${steps(v.steps).map((s,i)=>`<div class="step"><div class="num">${i+1}</div><div>${esc(s)}${stepTemp(s)?` <span class="tag" style="background:#3a2a16;color:var(--amber)">🌡️ ${stepTemp(s)}°F gate</span>`:''}${spImg[i]?`<img src="${spImg[i]}" alt="Step ${i+1}" style="display:block;width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:8px">`:''}</div></div>`).join('')}${Object.keys(sp).length?'':'<small style="display:block;margin-top:8px">Tip: snap photos during Cook Mode and they show up here, step by step.</small>'}${(r.safety||[]).map(x=>`<div class="hint" style="margin-top:10px">🌡️ App-added safety gate: ${esc(x.label)} must reach <b>${x.temp}°F</b> internal. Cook Mode will ask you to confirm it.</div>`).join('')}</section>`;
+ if(v.notes)out+=`<section class="card"><div class="eyebrow" style="margin-bottom:6px">Chef notes</div>${steps(v.notes).map(n=>`<div class="listrow" style="padding:8px 0">${esc(n)}</div>`).join('')}</section>`;
+ if(r.pairsWith&&R(r.pairsWith))out+=`<section class="card row between"><div><div class="eyebrow">Pairs with</div><b>${esc(R(r.pairsWith).name)}</b></div><button onclick="go({tab:'recipe',id:'${r.pairsWith}'})">Open</button></section>`;
+ out+=`<section class="card"><div class="eyebrow" style="margin-bottom:4px">Cook history</div>${logs.length?logs.map(logRow).join(''):'<div class="empty">Not cooked in the app yet.</div>'}${r.status==='draft'&&logs.length?`<button class="full primary" style="margin-top:10px" onclick="promote('${r.id}')">Mark as confirmed method</button>`:''}</section>`;
+ if(r.source)out+=`<small>Source: <a style="color:var(--amber)" href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.label)}</a></small>`;
+ out+=`<div class="grid2"><button onclick="go({tab:'edit',id:'${r.id}',v:${vn}})">New version</button><button class="danger" onclick="delRecipe('${r.id}')">Delete</button></div>`;
+ out+=`<div style="position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));z-index:4"><button class="primary full" style="min-height:56px;font-size:18px;box-shadow:0 10px 30px #000b" onclick="startCook('${r.id}',${vn},${sv})">Cook V${vn}${sv!==r.serves?` · ${sv} servings`:''}</button></div>`;
+ return out+'</main>'}
+function setCurrent(id,v){const r=R(id);r.cur=v;save();toast('V'+v+' is now the main version');render()}
+function promote(id){const r=R(id);r.status='confirmed';save();toast('Confirmed method');render()}
+function delRecipe(id){const r=R(id);if(!confirm(`Delete "${r.name}" and its cook history? Export a backup first if unsure.`))return;S.recipes=S.recipes.filter(x=>x.id!==id);S.logs=S.logs.filter(l=>l.recipeId!==id);save();go({tab:'vault'})}
+async function compress(file,max=1100){const url=URL.createObjectURL(file);const img=new Image();img.src=url;await img.decode();const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);return c.toDataURL('image/jpeg',.82)}
+async function setPhoto(id,file){if(!file)return;try{const d=await compress(file);const k='p_'+uid();await idb.set(k,d);photoCache[k]=d;const r=R(id);r.photo=k;save();toast('Photo saved');render()}catch(e){toast('Could not read that photo')}}
+
+/* ============ COMPARE ============ */
+async function Compare(){const r=R(view.id);const a=V(r,view.a),b=V(r,view.b);
+ const lines=t=>t.split('\n').map(x=>x.trim()).filter(x=>x&&!x.startsWith('##'));const norm=x=>x.toLowerCase().replace(/\s+/g,' ');
+ const A=lines(a.ingredients),B=lines(b.ingredients),SA=new Set(A.map(norm)),SB=new Set(B.map(norm));
+ const rem=A.filter(x=>!SB.has(norm(x))),add=B.filter(x=>!SA.has(norm(x)));
+ const sA=steps(a.steps),sB=steps(b.steps),tA=new Set(sA.map(norm)),tB=new Set(sB.map(norm));
+ const sRem=sA.filter(x=>!tB.has(norm(x))),sAdd=sB.filter(x=>!tA.has(norm(x)));
+ const pick=(k,cur)=>`<select onchange="go({...view,${k}:+this.value})">${r.versions.map(x=>`<option value="${x.v}" ${x.v===cur?'selected':''}>V${x.v} — ${esc(x.label)}</option>`).join('')}</select>`;
+ return hdr('Compare versions')+`<main class="wrap stack"><button class="ghost" onclick="go({tab:'recipe',id:'${r.id}'})">${icon('back')} ${esc(r.name)}</button><div class="grid2"><label>From${pick('a',a.v)}</label><label>To${pick('b',b.v)}</label></div>${b.note?`<div class="hint">V${b.v}: ${esc(b.note)}</div>`:''}<section class="card diff"><div class="eyebrow" style="margin-bottom:6px">Ingredient changes</div>${rem.length+add.length?rem.map(x=>`<div class="listrow del">− ${esc(x)}</div>`).join('')+add.map(x=>`<div class="listrow add">+ ${esc(x)}</div>`).join(''):'<div class="muted">No ingredient changes.</div>'}</section><section class="card diff"><div class="eyebrow" style="margin-bottom:6px">Method changes</div>${sRem.length+sAdd.length?sRem.map(x=>`<div class="listrow del">− ${esc(x)}</div>`).join('')+sAdd.map(x=>`<div class="listrow add">+ ${esc(x)}</div>`).join(''):'<div class="muted">No method changes.</div>'}</section><section class="card"><div class="eyebrow">Cook results</div>${[a,b].map(x=>{const ls=logsFor(r.id).filter(l=>l.version===x.v);return `<div class="listrow row between"><span>V${x.v}</span><b>${ls.length?'★ '+(Math.round(ls.reduce((s,l)=>s+l.rating,0)/ls.length*10)/10)+` <small class="muted">(${ls.length} cook${ls.length>1?'s':''})</small>`:'<small class="muted">not cooked</small>'}</b></div>`}).join('')}</section></main>`}
+
+/* ============ EDIT / NEW VERSION ============ */
+async function Edit(){const r=view.id?R(view.id):null;const v=r?V(r,view.v):null;const isNew=!r;
+ return hdr(isNew?'New recipe':'New version')+`<main class="wrap stack"><button class="ghost" onclick="${r?`go({tab:'recipe',id:'${r.id}'})`:`go({tab:'vault'})`}">${icon('back')} Cancel</button>
+ <h2>${isNew?'New recipe':`${esc(r.name)} — V${r.versions.length+1}`}</h2>
+ ${isNew?`<label>Name<input id="e_name" placeholder="e.g. Signature Texas Chili"></label><div class="grid2"><label>Emoji<input id="e_emoji" value="🍽️" maxlength="4"></label><label>Base servings<input id="e_serves" type="number" min="1" value="4" inputmode="numeric"></label></div><div class="grid2"><label>Prep<input id="e_prep" placeholder="15 min"></label><label>Cook<input id="e_cook" placeholder="30 min"></label></div>`:`<div class="hint">Starting from V${v.v}. Saving creates V${r.versions.length+1}. V${v.v} stays exactly as it is.</div>`}
+ <label>${isNew?'Version label':'What changed? (short label)'}<input id="e_label" placeholder="${isNew?'First draft':'e.g. Less salt in Stage 3'}"></label>
+ ${isNew?'':'<label>Why (optional)<textarea id="e_note" rows="2" placeholder="e.g. Last cook was too salty"></textarea></label>'}
+ <label>Ingredients — one per line, start a group with ##<textarea id="e_ing" rows="12" placeholder="## Sauce&#10;2 tbsp butter&#10;1/2 cup cream">${esc(v?v.ingredients:'')}</textarea></label>
+ <label>Method — one step per line (write "12 min" to get a timer, "165°F internal" for a temp gate)<textarea id="e_steps" rows="10">${esc(v?v.steps:'')}</textarea></label>
+ <label>Chef notes (optional)<textarea id="e_notes" rows="3">${esc(v?v.notes||'':'')}</textarea></label>
+ <button class="primary full" onclick="saveEdit()">${isNew?'Save recipe as draft':'Save as V'+(r.versions.length+1)}</button></main>`}
+function saveEdit(){const r=view.id?R(view.id):null;const g=id=>($('#'+id)||{}).value?.trim()||'';
+ const ing=g('e_ing'),st=g('e_steps');if(!ing||!st){toast('Add ingredients and steps');return}
+ if(!r){const name=g('e_name');if(!name){toast('Give it a name');return}
+  const nr={id:'r_'+uid(),name,emoji:g('e_emoji')||'🍽️',hue:Math.floor(Math.random()*40)+10,category:'Recipe',serves:+g('e_serves')||4,yieldLabel:'Serves '+(+g('e_serves')||4),prep:g('e_prep'),cook:g('e_cook'),status:'draft',rating:null,photo:null,created:today(),cur:1,versions:[{v:1,date:today(),label:g('e_label')||'First draft',note:'',ingredients:ing,steps:st,notes:g('e_notes')}]};
+  S.recipes.push(nr);save();toast('Saved as draft');go({tab:'recipe',id:nr.id});return}
+ const n=r.versions.length+1;r.versions.push({v:n,date:today(),label:g('e_label')||'Revision '+n,note:g('e_note'),ingredients:ing,steps:st,notes:g('e_notes'),from:view.v});
+ save();toast(`V${n} saved. V${r.cur} is still the main version until you switch.`);go({tab:'recipe',id:r.id,v:n})}
+
+/* ============ COOK ============ */
+async function CookPick(){let out=hdr('Cook Mode')+`<main class="wrap stack"><h2>What are we cooking?</h2><p class="muted">Step by step, with timers, scaled amounts, and thermometer checks. Your screen stays on while you cook.</p>`;
+ if(cook.id&&R(cook.id))out+=`<div class="card gate row between"><div><div class="eyebrow">In progress</div><b>${esc(R(cook.id).name)}</b><br><small>Step ${cook.i+1} of ${cook.steps.length}</small></div><button class="primary" onclick="go({tab:'cooking'})">Resume</button></div>`;
+ for(const r of S.recipes)out+=await rowCard(r).then(h=>h.replace(`go({tab:'recipe',id:'${r.id}'})`,`startCook('${r.id}')`));
+ return out+safeCard()+'</main>'}
+function startCook(id,vn,sv){const r=R(id);const v=V(r,vn);const st=steps(v.steps).map(t=>({t,timer:stepTimer(t),temp:stepTemp(t)}));
+ for(const x of r.safety||[])st.push({t:`Safety check: ${x.label} must reach ${x.temp}°F internal before serving.`,temp:x.temp,added:true});
+ Object.assign(cook,{id,v:v.v,sv:sv||r.serves,f:(sv||r.serves)/r.serves,steps:st,i:0,tempOk:{},started:Date.now(),showIng:false});go({tab:'cooking'})}
+async function Cooking(){const r=R(cook.id);if(!r)return CookPick();const s=cook.steps[cook.i];const n=cook.steps.length;const v=V(r,cook.v);const last=cook.i===n-1;
+ let out=`<div class="cookbar"><div class="wrap"><div class="row between"><button class="ghost iconbtn" onclick="go({tab:'cook'})" aria-label="Leave cook mode">${icon('x')}</button><div style="text-align:center;flex:1"><b style="font-family:var(--serif)">${esc(r.name)}</b><br><small>V${cook.v} · ${cook.sv} servings · step ${cook.i+1}/${n}</small></div><button class="ghost" style="min-height:40px;padding:6px 10px" onclick="cook.showIng=!cook.showIng;render()">${cook.showIng?'Steps':'Ingredients'}</button></div><div class="prog"><span style="width:${(cook.i+1)/n*100}%"></span></div></div></div><main class="wrap stack" style="margin-top:14px">`;
+ if(cook.showIng)return out+`<section class="card">${ingHTML(v.ingredients,cook.f)}</section></main>`;
+ out+=`<section class="card stack" style="padding:20px"><div class="eyebrow">Step ${cook.i+1}${s.added?' · App-added safety gate':''}</div><p class="bigstep">${esc(s.t)}</p>`;
+ if(s.timer){const mins=[s.timer.min];if(s.timer.max)mins.push(s.timer.max);out+=`<div class="row wr">${mins.map(m=>`<button class="primary" onclick="addTimer(${m},'${esc(r.name.split(' ')[0])} · step ${cook.i+1}')">⏱ Start ${fmtMin(m)}</button>`).join('')}</div>${s.timer.max?'<small>Range given — start the short timer and check, or go straight to the long one.</small>':''}`}
+ if(!s.added){const sk=(v.stepPhotos||{})[cook.i];const img=sk?await photo(sk):null;
+  out+=`${img?`<img src="${img}" alt="This step" style="width:100%;max-height:340px;object-fit:cover;border-radius:14px">`:''}<label style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px dashed var(--copper);border-radius:12px;color:var(--ink);cursor:pointer;font-weight:650">${icon('cam')} ${img?'Retake this step':'Snap this step'}<input type="file" accept="image/*" capture="environment" class="hidden" onchange="snapStep(this.files[0])"></label>`}
+ out+='</section>';
+ if(s.temp){const ok=cook.tempOk[cook.i];out+=`<section class="card gate stack"><div class="row between"><div><div class="eyebrow">Thermometer check</div><small>Thickest part, not touching bone.</small></div><div class="therm">${s.temp}°F</div></div>${ok?'<div class="hint" style="border-color:var(--ok)">✓ Confirmed with a thermometer.</div>':`<div class="grid2"><button class="primary" onclick="cook.tempOk[${cook.i}]=true;render()">Hit ${s.temp}°F ✓</button><button onclick="addTimer(3,'Recheck temp')">Not yet · 3 min</button></div><small>Color and cook time aren't proof. Don't skip this.</small>`}</section>`}
+ const blocked=s.temp&&!cook.tempOk[cook.i];
+ out+=`<div class="grid2"><button ${cook.i?'':'disabled'} onclick="cook.i--;render();scrollTo(0,0)">← Back</button>${last?`<button class="primary" ${blocked?'disabled':''} onclick="finishCook()">Finish & log</button>`:`<button class="primary" ${blocked?'disabled':''} onclick="cook.i++;render();scrollTo(0,0)">Next →</button>`}</div>${blocked?'<small style="text-align:center">Confirm the temperature to continue.</small>':''}`;
+ out+=`<details class="card"><summary class="muted">All steps</summary>${cook.steps.map((x,i)=>`<div class="step" style="${i===cook.i?'color:var(--amber)':i<cook.i?'opacity:.55':''}" onclick="cook.i=${i};render()"><div class="num">${i+1}</div><div style="font-size:14px">${esc(x.t)}</div></div>`).join('')}</details>`;
+ return out+'</main>'}
+async function snapStep(file){if(!file)return;try{const d=await compress(file);const k='p_'+uid();await idb.set(k,d);photoCache[k]=d;const r=R(cook.id);const v=V(r,cook.v);v.stepPhotos=v.stepPhotos||{};v.stepPhotos[cook.i]=k;if(!r.photo&&cook.i===cook.steps.length-1)r.photo=k;save();toast('Step photo saved');render()}catch(e){toast('Could not read that photo')}}
+/* ============ Pexels stock photos ============ */
+function openStock(id){const r=R(id);const key=(S.settings||{}).pexels;const sheet=document.createElement('div');sheet.className='sheet';sheet.id='stock';
+ sheet.innerHTML=`<div class="stack"><div class="row between"><h2>Find a photo</h2><button class="ghost iconbtn" onclick="this.closest('.sheet').remove()">${icon('x')}</button></div>${key?`<div class="row"><input id="sq" value="${esc(r.name)}" onkeydown="if(event.key==='Enter')stockSearch('${id}')"><button class="primary" onclick="stockSearch('${id}')">Search</button></div><div id="sres" class="grid2"></div><small>Free photos from <a style="color:var(--amber)" href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>. Your own photos always win over stock.</small>`:keyHelp()}</div>`;
+ document.body.append(sheet);if(key)stockSearch(id)}
+function keyHelp(){return `<div class="hint">One-time setup: Food Space pulls free, high-quality food photos from Pexels. You need a free key.</div><ol style="margin:0;padding-left:20px;line-height:1.7"><li>Open <a style="color:var(--amber)" href="https://www.pexels.com/api/new/" target="_blank" rel="noopener">pexels.com/api/new</a> and sign in or join (free)</li><li>Fill in the short form (app name: Food Space)</li><li>Copy your API key and paste it below</li></ol><label>Pexels API key<input id="pk" autocomplete="off" placeholder="Paste key"></label><button class="primary full" onclick="saveKey()">Save key</button><small>The key is saved on this phone only, never in the app's public code.</small>`}
+function saveKey(){const k=$('#pk').value.trim();if(!k){toast('Paste the key first');return}S.settings=S.settings||{};S.settings.pexels=k;save();document.querySelectorAll('.sheet').forEach(x=>x.remove());toast('Pexels key saved');if(view.tab==='recipe')openStock(view.id)}
+async function stockSearch(id){const q=$('#sq').value.trim();const box=$('#sres');if(!q)return;box.innerHTML='<div class="empty" style="grid-column:1/-1">Searching…</div>';
+ try{const res=await fetch('https://api.pexels.com/v1/search?per_page=16&orientation=landscape&query='+encodeURIComponent(q),{headers:{Authorization:S.settings.pexels}});
+  if(res.status===401||res.status===403)throw new Error('key');if(res.status===429)throw new Error('limit');if(!res.ok)throw new Error('net');
+  const d=await res.json();window._stock=d.photos||[];
+  box.innerHTML=_stock.length?_stock.map((p,i)=>`<button style="padding:0;overflow:hidden;aspect-ratio:4/3;border-radius:12px;position:relative" onclick="pickStock('${id}',${i})"><img src="${p.src.medium}" alt="${esc(p.alt||'')}" loading="lazy" style="width:100%;height:100%;object-fit:cover"><small style="position:absolute;left:6px;bottom:4px;font-size:11px;color:#fff;text-shadow:0 1px 3px #000">${esc(p.photographer)}</small></button>`).join(''):'<div class="empty" style="grid-column:1/-1">No photos found. Try simpler words, like "fried chicken".</div>'}
+ catch(e){box.innerHTML=`<div class="empty" style="grid-column:1/-1">${e.message==='key'?'Pexels rejected the key. Check it in Settings.':e.message==='limit'?'Hourly limit reached. Try again later.':'Could not reach Pexels. Check your connection.'}</div>`}}
+function pickStock(id,i){const p=_stock[i];const r=R(id);r.stock={large:p.src.large2x||p.src.large,small:p.src.medium,by:p.photographer,page:p.url};r.photo=null;save();$('#stock')?.remove();toast('Cover updated');render()}
+const fmtMin=m=>m<1?Math.round(m*60)+' sec':m>=60&&m%60===0?(m/60)+' hr':m+' min';
+function finishCook(){const sheet=document.createElement('div');sheet.className='sheet';const r=R(cook.id);const tempOk=Object.keys(cook.tempOk).length>0;
+ sheet.innerHTML=`<div class="stack"><div class="row between"><h2>How did it turn out?</h2><button class="ghost iconbtn" onclick="this.closest('.sheet').remove()">${icon('x')}</button></div><small>${esc(r.name)} · V${cook.v} · ${cook.sv} servings</small>
+ <div class="row between"><label style="flex:1">Rating<input id="l_r" type="range" min="1" max="10" step=".5" value="8" oninput="$('#l_rn').textContent=this.value"></label><div class="rnum" id="l_rn">8</div></div>
+ <label>What worked?<textarea id="l_w" rows="2" placeholder="e.g. Crust stayed on, juicy thighs"></textarea></label>
+ <label>What would you change next time?<textarea id="l_c" rows="2" placeholder="e.g. Less salt in the dredge"></textarea></label>
+ <label style="display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer">${icon('cam')} <span id="l_pl">Add a photo of the plate</span><input id="l_p" type="file" accept="image/*" class="hidden" onchange="$('#l_pl').textContent='Photo ready ✓'"></label>
+ ${tempOk?'<div class="hint">🌡️ Thermometer check confirmed during this cook.</div>':''}
+ <button class="primary full" onclick="saveLog()">Save to cook log</button></div>`;
+ document.body.append(sheet)}
+async function saveLog(){const f=$('#l_p').files[0];let pk=null;if(f){try{const d=await compress(f);pk='p_'+uid();await idb.set(pk,d);photoCache[pk]=d}catch(e){}}
+ const r=R(cook.id);const l={id:uid(),ts:Date.now(),recipeId:cook.id,version:cook.v,date:today(),servings:cook.sv,rating:+$('#l_r').value,worked:$('#l_w').value.trim(),change:$('#l_c').value.trim(),photo:pk,tempOk:Object.keys(cook.tempOk).length>0};
+ S.logs.push(l);if(pk&&!r.photo)r.photo=pk;save();$('.sheet').remove();const id=cook.id;for(const k in cook)delete cook[k];toast('Logged. Nice work, chef.');
+ go({tab:'recipe',id})}
+
+/* ============ timers ============ */
+let timers=[];let tick=null;
+function addTimer(min,label){timers.push({id:uid(),label,end:Date.now()+min*60000,total:min*60000,done:false});toast('Timer started');unlockAudio();renderTimers();if(!tick)tick=setInterval(renderTimers,500)}
+function renderTimers(){const el=$('#timers');if(!el)return;const now=Date.now();
+ for(const t of timers)if(!t.done&&now>=t.end){t.done=true;alarm()}
+ el.innerHTML=timers.map(t=>{const left=Math.max(0,t.end-now),m=Math.floor(left/60000),s=Math.floor(left%60000/1000);return `<div class="tmr ${t.done?'done':''}"><div><b>${t.done?'Done':m+':'+String(s).padStart(2,'0')}</b><small>${esc(t.label)}</small></div>${t.done?'':`<button onclick="bump('${t.id}')">+1</button>`}<button onclick="stopTimer('${t.id}')">${t.done?'OK':'✕'}</button></div>`}).join('');
+ document.body.classList.toggle('hastimers',timers.length>0);
+ if(!timers.length&&tick){clearInterval(tick);tick=null}}
+function bump(id){const t=timers.find(x=>x.id===id);t.end+=60000;renderTimers()}
+function stopTimer(id){timers=timers.filter(x=>x.id!==id);renderTimers()}
+let actx=null;function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}}
+function alarm(){try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}if(!actx)return;let t=actx.currentTime;for(let i=0;i<6;i++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=i%2?660:880;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.3);t+=.32}}
+let lock=null;async function wake(on){try{if(on&&!lock&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock){await lock.release();lock=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&view.tab==='cooking')wake(true)});
+
+/* ============ LOG ============ */
+async function Log(){const ls=S.logs.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
+ let out=hdr('Cook Log')+`<main class="wrap stack"><h2>Every cook, remembered</h2><p class="muted">Ratings and notes from each cook. Use "what to change" to decide the next version.</p>`;
+ if(!ls.length)return out+'<div class="empty">No cooks yet. Pick a recipe in Cook and tap Finish & log at the end.</div></main>';
+ for(const l of ls){const p=await photo(l.photo);out+=`<section class="card" style="padding:0;overflow:hidden">${p?`<img src="${p}" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">`:''}<div style="padding:4px 16px">${logRow(l)}</div></section>`}
+ return out+'</main>'}
+
+/* ============ settings / backup ============ */
+function openSettings(){const sheet=document.createElement('div');sheet.className='sheet';
+ sheet.innerHTML=`<div class="stack"><div class="row between"><h2>Settings</h2><button class="ghost iconbtn" onclick="this.closest('.sheet').remove()">${icon('x')}</button></div>
+ <div class="hint">Everything is saved on this phone only. Export a backup now and then, and use it to move recipes to another phone.</div>
+ <button class="primary full" onclick="exportBackup()">Export backup (with photos)</button>
+ <label class="full" style="display:grid;place-items:center;min-height:48px;border:1px solid var(--line);border-radius:12px;color:var(--ink);cursor:pointer;background:var(--panel2)">Import backup<input type="file" accept="application/json,.json" class="hidden" onchange="importBackup(this.files[0])"></label>
+ <details class="card" ${(S.settings||{}).pexels?'':'open'}><summary><b>Stock photos (Pexels)</b> <small>${(S.settings||{}).pexels?'· key saved ✓':'· not set up'}</small></summary><div class="stack" style="margin-top:10px">${keyHelp()}${(S.settings||{}).pexels?`<button class="ghost danger" onclick="delete S.settings.pexels;save();this.closest('.sheet').remove();toast('Key removed')">Remove saved key</button>`:''}</div></details>
+ <details><summary class="muted">Danger zone</summary><button class="danger full" style="margin-top:8px" onclick="resetAll()">Reset app to starter recipes</button></details>
+ <small>Food Space v0.1 · Recipe Vault, Cook Mode, Cook Log. Not medical or dietary advice. Safe temps follow USDA minimums.</small></div>`;document.body.append(sheet)}
+async function exportBackup(){const photos=await idb.all();const st=JSON.parse(JSON.stringify(S));if(st.settings)delete st.settings.pexels;const blob=new Blob([JSON.stringify({app:'food-space',v:1,exported:new Date().toISOString(),state:st,photos})],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`food-space-backup-${today()}.json`;document.body.append(a);a.click();a.remove();toast('Backup downloaded')}
+async function importBackup(f){if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='food-space'||!d.state?.recipes)throw 0;if(!confirm(`Replace everything on this phone with this backup (${d.state.recipes.length} recipes, ${d.state.logs.length} cooks)?`))return;
+ S=d.state;save();for(const[k,v]of Object.entries(d.photos||{})){await idb.set(k,v);photoCache[k]=v}$('.sheet')?.remove();toast('Backup restored');go({tab:'home'})}catch(e){toast("That file isn't a Food Space backup")}}
+function resetAll(){if(!confirm('Erase all recipes, versions, cooks and photos on this phone?'))return;localStorage.removeItem(KEY);indexedDB.deleteDatabase('foodspace');location.reload()}
+
+load();render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+</script></body></html>
